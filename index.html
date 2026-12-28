@@ -1,489 +1,209 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Required meta tags -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Shadows+Into+Light" rel="stylesheet">
-
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RL Gamma Zero</title>
   <link rel="stylesheet" href="gzero.css">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
 
-  <title>RL Gamma Zero</title>
-
-  <meta property="og:image" content="https://rlgammazero.github.io/pics/2019_alt_cover.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
+  <meta property="og:image" content="https://rlgammazero.github.io/pics/2019_alt_cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
 </head>
 <body>
-  <div class="jumbotron text-center barraalta">
+  <header class="site-header">
     <h1>Exploration-Exploitation<br>in Reinforcement Learning</h1>
     <p>-- rlgammazero --</p>
-  </div>
+  </header>
 
-  <nav class="navbar navbar-expand-lg navbar-dark barra">
-    <div class="container">
-      <a class="navbar-brand" href="#">\(\gamma = 0\)</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="collapsibleNavbar">
-        <ul class="navbar-nav mr-auto">
-        </ul>
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link" href="#resources">Resources</a>
-          </li>
-          <!-- <li class="nav-item">
-          <a class="nav-link" href="#authors">Authors</a>
-        </li>
-        <li class="nav-item">
-        <a class="nav-link" href="#notes">Notes</a>
-      </li>
-      <li class="nav-item">
-      <a class="nav-link" href="#code">Code</a>
-    </li> -->
-  </ul>
-</div>
-</div>
-</nav>
-
-<div class="container">
-  <!-- Section: About -->
-  <section class="my-5" id="abstract">
-    <div class="row">
-      <!-- Grid column -->
-      <div class="col-lg-4 text-center">
-        <img class="img-fluid" src="https://www.deib.polimi.it/allegati/eventi/2480/0.jpg" alt="EWRL 2022">
-      </div>
-      <div class="col-lg-8">
-        <h3 class="font-weight-bold text-center">Invited Talks at EWRL 2022</h3>
-      </div>
+  <nav class="site-nav">
+    <div>
+      <a href="#"><math><mi>γ</mi><mo>=</mo><mn>0</mn></math></a>
+      <a href="#resources">Resources</a>
     </div>
-  </section>
-</div>
-<div class="container">
-  <section class="my-5" id="abstract">
-    <div class="row">
-      <div class="col-lg-6">
-        <h4 class="pl-2 text-center grey-text">Exploration in Goal-Oriented Reinforcement Learning</h4>
-        <h6 class="pl-2 mb-5 text-center text-danger">Pirotta </h6>
-        <h6 class="pl-2 mb-5 text-center"><a href='./docs/2022_EWRL_tut_part0.pdf'>Slides</a></h6>
-        <!-- <p class="mx-auto"><pre>
-          @misc{p2022ewrltutorial,
-              author       = {Matteo Pirotta},
-              title        = {Exploration in Goal-Oriented Reinforcement Learning},
-              howpublished = {Tutorial at EWRL 2022},
-              year         = {2022},
-              url          = {https://rlgammazero.github.io/},
-            }
-          </pre>
-        </p> -->
-      </div>
-      <div class="col-lg-6">
-        <h4 class="pl-2 text-center grey-text">Understanding Unsupervised Exploration for Goal-Based RL</h4>
-        <h6 class="pl-2 mb-5 text-center text-danger">Lazaric</h6>
-        <h6 class="pl-2 mb-5 text-center"><a href='./docs/2022_EWRL_talk_unsupervisedRL.pdf'>Slides</a></h6>
-      </div>
-    </div>
-    <!-- <div class ="row text-center py-5">
-      <div class="offset-md-1 col-md-3 text-center">
-        <a href="#"><img class="img-fluid zoom_img" src="./pics/2022_ewrl_cover.png" alt="slides"></a>
-      </div>
-      <div class="col-md-8 text-center">
-        <h1 style="color: #1b5e20; font-family: 'Shadows Into Light', cursive;
-        font-size: 50px;">Download the slides</h1>
+  </nav>
 
-        <p style="margin-bottom:0px"><a href='./docs/2022_EWRL_tut_part0.pdf'>Part 1 - Introduction and Tabular</a></p>
+  <main>
+    <section id="ewrl-2022">
+      <div class="intro">
+        <img src="pics/ewrl2022.jpg" alt="EWRL 2022 logo" width="695" height="296">
+        <h2>Invited Talks at EWRL 2022</h2>
       </div>
-    </div> -->
 
-    <!-- <div class="row">
-      <div class="col-lg-12">
-        <h5 class="pl-2 mb-5 text-center grey-text">If you want to cite this tutorial please use</h5>
-        <p class="mx-auto"><pre>
-          @misc{p2022ewrltutorial,
-              author       = {Matteo Pirotta},
-              title        = {Exploration in Goal-Oriented Reinforcement Learning},
-              howpublished = {Tutorial at EWRL 2022},
-              year         = {2022},
-              url          = {https://rlgammazero.github.io/},
-            }
-          </pre>
-        </p>
-      </div>
-    </div> -->
-  </section>
-</div>
-
-<div class="container">
-  <section class="my-5" id="authors">
-    <div class="row">
-      <div class="offset-md-2 col-md-4">
-        <div class="avatar mx-auto white text-center">
-          <img src="./pics/mpirotta-220x220.jpg" class="rounded-circle img-thumbnail">
+      <div class="talks">
+        <div>
+          <h3 class="talk-title">Exploration in Goal-Oriented Reinforcement Learning</h3>
+          <p class="names">Pirotta</p>
+          <a href="docs/2022_EWRL_tut_part0.pdf" aria-label="Slides: Exploration in Goal-Oriented Reinforcement Learning">Slides</a>
         </div>
-        <h5 class="font-weight-bold my-4 text-center">Matteo Pirotta</h5>
-        <p class="grey-text mb-0"><small>
-          M. Pirotta is a research scientist at META in Paris. Previously, he was a postdoc at Inria in the SequeL team. He received his PhD in computer science from the Politecnico di Milano (Italy) in 2016.  For his doctoral thesis in reinforcement learning, he received the  Dimitris N. Chorafas Foundation Award and an honorable mention for the EurAI Distinguished Dissertation Award. His main research interest is reinforcement learning. In the last years, he has mainly focused on the exploration-exploitation dilemma in RL.
-        </small></p>
-      </div>
-      <div class="offset-md-1 col-md-4">
-        <div class="avatar mx-auto white text-center">
-          <img src="./pics/ALazaric.jpg" class="rounded-circle img-fluid img-thumbnail">
+        <div>
+          <h3 class="talk-title">Understanding Unsupervised Exploration for Goal-Based RL</h3>
+          <p class="names">Lazaric</p>
+          <a href="docs/2022_EWRL_talk_unsupervisedRL.pdf" aria-label="Slides: Understanding Unsupervised Exploration for Goal-Based RL">Slides</a>
         </div>
-        <h5 class="font-weight-bold my-4 text-center">Alessandro Lazaric</h5>
-        <p class="grey-text mb-0"><small>
-          A. Lazaric is a research scientist at the META (FAIR) lab since 2017 and he was previously a researcher at INRIA in the SequeL team. His main research topic is reinforcement learning, with extensive contributions on both the theoretical and algorithmic aspects of RL. In the last ten years, he has studied the exploration-exploitation dilemma both in the multi-armed bandit and reinforcement learning framework, notably on the problems of regret minimization, best-arm identification, pure exploration, and hierarchical RL. He has published over 40 papers in top machine learning conferences and journals.
-        </small></p>
-
       </div>
-    </div>
-  </section>
-</div>
 
-
-<div class="container-fluid px-0">
-  <section id="slides" class="text-center py-5" style="background-color: #c8e6c9;">
-    <div class="row">
-      <div class="col-md-12">
-        <!-- <h3 class="font-weight-bold text-center">Old Tutorials</h3> -->
-      </div>
-    </div>
-  </section>
-</div>
-<div class="container">
-  <!-- Section: About -->
-  <section class="my-5" id="abstract">
-    <div class="row">
-      <!-- Grid column -->
-      <div class="col-lg-4 text-center">
-        <img class="img-fluid" src="./pics/aaai20.png" alt="AAAI'20">
-      </div>
-      <div class="col-lg-8">
-        <h3 class="font-weight-bold text-center">Tutorial at AAAI'20</h3>
-        <h4 class="pl-2 text-center grey-text">Exploration in Reinforcement Learning</h4>
-        <h6 class="pl-2 mb-5 text-center text-danger">Ghavamzadeh, Lazaric, Pirotta</h6>
-        <p class="mx-auto">
-          Reinforcement Learning (RL) studies the problem of sequential decision-making when the environment (i.e., the dynamics and the reward) is initially unknown but can be learned through direct interaction.
-          RL algorithms recently achieved impressive results in a variety of problems including games and robotics.
-        </p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-12">
-        <p>
-
-          Nonetheless, most of recent RL algorithms require a huge amount of data to learn a satisfactory policy and cannot be used in domains where samples are expensive and/or long simulations are not possible (e.g., human-computer interaction). A fundamental step towards more sample-efficient algorithms is to devise methods to properly balance the exploration of the environment, to gather useful information, and the exploitation of the learned policy to collect as much reward as possible.
-        </p>
-        <p>
-          The objective of the tutorial is to bring awareness of the importance of the exploration-exploitation dilemma in improving the sample-efficiency of modern RL algorithms. The tutorial will provide the audience with a review of the major algorithmic principles (notably, optimism in face of uncertainty and posterior sampling), their theoretical guarantees in the exact case (i.e., tabular RL) and their application to more complex environments, including parameterized MDPs, linear-quadratic control, and their integration with deep learning architectures. The tutorial should provide enough theoretical and algorithmic background to enable researchers in AI and RL to integrate exploration principles in existing RL algorithms and devise novel sample-efficient RL methods able to deal with complex applications such as human-computer interaction (e.g., conversational agents), medical applications (e.g., drug optimization), and advertising (e.g., lifetime value optimization in marketing).
-          Throughout the whole tutorial, we will discuss open problems and possible future research directions.
-        </p>
-      </div>
-    </div>
-
-    <div class ="row text-center py-5">
-      <div class="offset-md-1 col-md-3 text-center">
-        <a href="#"><img class="img-fluid zoom_img" src="./pics/2020_aaai_cover.png" alt="slides"></a>
-      </div>
-      <div class="col-md-8 text-center">
-        <h1 style="color: #1b5e20; font-family: 'Shadows Into Light', cursive;
-        font-size: 50px;">Download the slides</h1>
-
-        <p style="margin-bottom:0px"><a href='./docs/2020_AAAI_tut_part0.pdf'>Part 0 - Introduction</a></p>
-        <p style="margin-bottom:0px"><a href='./docs/2020_AAAI_tut_part1.pdf'>Part 1 - Finite-Horizon MDPs</a></p>
-        <p style="margin-bottom:0px"><a href='./docs/2020_AAAI_tut_part2.pdf'>Part 2 - Regret Minimization in Tabular MDPs (Finite-Horizon MDPs)</a></p>
-        <p style="margin-bottom:0px"><a href='./docs/2020_AAAI_tut_part3.pdf'>Part 3 - Exploration in Deep RL</a></p>
-        <p style="margin-bottom:0px"><a href='./docs/2020_AAAI_tut_part4.pdf'>Part 4 - Regret Minimization in Structured MDPs (Finite-Horizon MDPs)</a></p>
-        <p style="margin-bottom:0px">Closing Remarks</p>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-lg-12">
-        <h5 class="pl-2 mb-5 text-center grey-text">If you want to cite this tutorial please use</h5>
-        <p class="mx-auto"><pre>
-          @misc{glp2020aaaitutorial,
-            author       = {Mohammad Ghavamzadeh and
-              Alessandro Lazaric and
-              Matteo Pirotta},
-              title        = {Exploration in Reinforcement Learning},
-              howpublished = {Tutorial at AAAI'20},
-              year         = {2020},
-              url          = {https://rlgammazero.github.io/},
-            }
-          </pre>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-  <div class="container">
-    <section class="my-5" id="authors">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="avatar mx-auto white text-center">
-            <img src="./pics/MGhavamzadeh_200x200.jpg" class="rounded-circle img-fluid img-thumbnail">
-          </div>
-          <h5 class="font-weight-bold my-4 text-center">Mohammad Ghavamzadeh</h5>
-          <p class="grey-text mb-0"><small>
-            M. Ghavamzadeh received a PhD from UMass Amherst in 2005. He was a postdoctoral fellow at UAlberta from 2005 to 2008. He has been a permanent researcher at INRIA since 2008. He was the recipient of the "INRIA award for scientific excellence" in 2011, and obtained his Habilitation in 2014. Since 2013, he has been a senior researcher, first at Adobe Research, then at DeepMind, and now at Facebook AI Research (FAIR). He has published over 70 refereed papers in major machine learning, AI, and control journals and conferences.
-          </small></p>
-
+      <div class="people">
+        <div>
+          <img src="pics/mpirotta-220x220.jpg" alt="Matteo Pirotta" width="220" height="220" loading="lazy">
+          <h3>Matteo Pirotta</h3>
+          <p>M. Pirotta is a research scientist at META in Paris. Previously, he was a postdoc at Inria in the SequeL team. He received his PhD in computer science from the Politecnico di Milano (Italy) in 2016. For his doctoral thesis in reinforcement learning, he received the Dimitris N. Chorafas Foundation Award and an honorable mention for the EurAI Distinguished Dissertation Award. His main research interest is reinforcement learning. In the last years, he has mainly focused on the exploration-exploitation dilemma in RL.</p>
         </div>
-        <div class="col-md-4">
-          <div class="avatar mx-auto white text-center">
-            <img src="./pics/ALazaric.jpg" class="rounded-circle img-fluid img-thumbnail">
-          </div>
-          <h5 class="font-weight-bold my-4 text-center">Alessandro Lazaric</h5>
-          <p class="grey-text mb-0"><small>
-            A. Lazaric is a research scientist at the Facebook AI Research (FAIR) lab since 2017 and he was previously a researcher at INRIA in the SequeL team. His main research topic is reinforcement learning, with extensive contributions on both the theoretical and algorithmic aspects of RL. In the last ten years, he has studied the exploration-exploitation dilemma both in the multi-armed bandit and reinforcement learning framework, notably on the problems of regret minimization, best-arm identification, pure exploration, and hierarchical RL. He has published over 40 papers in top machine learning conferences and journals.
-          </small></p>
-
-        </div>
-        <div class="col-md-4">
-          <div class="avatar mx-auto white text-center">
-            <img src="./pics/MPirotta_200x200.jpg" class="rounded-circle img-thumbnail">
-          </div>
-          <h5 class="font-weight-bold my-4 text-center">Matteo Pirotta</h5>
-          <p class="grey-text mb-0"><small>
-            M. Pirotta is a research scientist at Facebook AI Research (FAIR) lab in Paris. Previously, he was a postdoc at INRIA in the SequeL team. He received his PhD in computer science from the Politecnico di Milano (Italy) in 2016.  For his doctoral thesis in reinforcement learning, he received the  Dimitris N. Chorafas Foundation Award and an honorable mention for the EurAI Distinguished Dissertation Award. His main research interest is reinforcement learning. In the last years, he has mainly focused on the exploration-exploitation dilemma in RL.
-          </small></p>
-
+        <div>
+          <img src="pics/ALazaric.jpg" alt="Alessandro Lazaric" width="200" height="200" loading="lazy">
+          <h3>Alessandro Lazaric</h3>
+          <p>A. Lazaric is a research scientist at the META (FAIR) lab since 2017 and he was previously a researcher at INRIA in the SequeL team. His main research topic is reinforcement learning, with extensive contributions on both the theoretical and algorithmic aspects of RL. In the last ten years, he has studied the exploration-exploitation dilemma both in the multi-armed bandit and reinforcement learning framework, notably on the problems of regret minimization, best-arm identification, pure exploration, and hierarchical RL. He has published over 40 papers in top machine learning conferences and journals.</p>
         </div>
       </div>
     </section>
-  </div>
-  <div class="container-fluid px-0">
-    <section id="slides" class="text-center py-5" style="background-color: #c8e6c9;">
-      <div class="row">
-        <div class="col-md-12">
-          <!-- <h3 class="font-weight-bold text-center">Old Tutorials</h3> -->
+
+    <div class="band"></div>
+
+    <section id="aaai-2020">
+      <div class="intro">
+        <img src="pics/aaai20.png" alt="AAAI'20 logo" width="159" height="169" loading="lazy">
+        <div>
+          <h2>Tutorial at AAAI'20</h2>
+          <h3 class="talk-title">Exploration in Reinforcement Learning</h3>
+          <p class="names">Ghavamzadeh, Lazaric, Pirotta</p>
+        </div>
+      </div>
+
+      <p>Reinforcement Learning (RL) studies the problem of sequential decision-making when the environment (i.e., the dynamics and the reward) is initially unknown but can be learned through direct interaction. RL algorithms recently achieved impressive results in a variety of problems including games and robotics.</p>
+      <p>Nonetheless, most of recent RL algorithms require a huge amount of data to learn a satisfactory policy and cannot be used in domains where samples are expensive and/or long simulations are not possible (e.g., human-computer interaction). A fundamental step towards more sample-efficient algorithms is to devise methods to properly balance the exploration of the environment, to gather useful information, and the exploitation of the learned policy to collect as much reward as possible.</p>
+      <p>The objective of the tutorial is to bring awareness of the importance of the exploration-exploitation dilemma in improving the sample-efficiency of modern RL algorithms. The tutorial will provide the audience with a review of the major algorithmic principles (notably, optimism in face of uncertainty and posterior sampling), their theoretical guarantees in the exact case (i.e., tabular RL) and their application to more complex environments, including parameterized MDPs, linear-quadratic control, and their integration with deep learning architectures. The tutorial should provide enough theoretical and algorithmic background to enable researchers in AI and RL to integrate exploration principles in existing RL algorithms and devise novel sample-efficient RL methods able to deal with complex applications such as human-computer interaction (e.g., conversational agents), medical applications (e.g., drug optimization), and advertising (e.g., lifetime value optimization in marketing). Throughout the whole tutorial, we will discuss open problems and possible future research directions.</p>
+
+      <div class="slides">
+        <img src="pics/2020_aaai_cover.jpg" alt="Title slide of the AAAI'20 tutorial" width="1200" height="750" loading="lazy">
+        <div>
+          <h3>Download the slides</h3>
+          <ul>
+            <li><a href="docs/2020_AAAI_tut_part0.pdf">Part 0 - Introduction</a></li>
+            <li><a href="docs/2020_AAAI_tut_part1.pdf">Part 1 - Finite-Horizon MDPs</a></li>
+            <li><a href="docs/2020_AAAI_tut_part2.pdf">Part 2 - Regret Minimization in Tabular MDPs (Finite-Horizon MDPs)</a></li>
+            <li><a href="docs/2020_AAAI_tut_part3.pdf">Part 3 - Exploration in Deep RL</a></li>
+            <li><a href="docs/2020_AAAI_tut_part4.pdf">Part 4 - Regret Minimization in Structured MDPs (Finite-Horizon MDPs)</a></li>
+            <li>Closing Remarks</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>If you want to cite this tutorial please use</h3>
+<pre>
+@misc{glp2020aaaitutorial,
+  author       = {Mohammad Ghavamzadeh and
+                  Alessandro Lazaric and
+                  Matteo Pirotta},
+  title        = {Exploration in Reinforcement Learning},
+  howpublished = {Tutorial at AAAI'20},
+  year         = {2020},
+  url          = {https://rlgammazero.github.io/},
+}
+</pre>
+
+      <div class="people">
+        <div>
+          <img src="pics/MGhavamzadeh_200x200.jpg" alt="Mohammad Ghavamzadeh" width="200" height="200" loading="lazy">
+          <h3>Mohammad Ghavamzadeh</h3>
+          <p>M. Ghavamzadeh received a PhD from UMass Amherst in 2005. He was a postdoctoral fellow at UAlberta from 2005 to 2008. He has been a permanent researcher at INRIA since 2008. He was the recipient of the "INRIA award for scientific excellence" in 2011, and obtained his Habilitation in 2014. Since 2013, he has been a senior researcher, first at Adobe Research, then at DeepMind, and now at Facebook AI Research (FAIR). He has published over 70 refereed papers in major machine learning, AI, and control journals and conferences.</p>
+        </div>
+        <div>
+          <img src="pics/ALazaric.jpg" alt="Alessandro Lazaric" width="200" height="200" loading="lazy">
+          <h3>Alessandro Lazaric</h3>
+          <p>A. Lazaric is a research scientist at the Facebook AI Research (FAIR) lab since 2017 and he was previously a researcher at INRIA in the SequeL team. His main research topic is reinforcement learning, with extensive contributions on both the theoretical and algorithmic aspects of RL. In the last ten years, he has studied the exploration-exploitation dilemma both in the multi-armed bandit and reinforcement learning framework, notably on the problems of regret minimization, best-arm identification, pure exploration, and hierarchical RL. He has published over 40 papers in top machine learning conferences and journals.</p>
+        </div>
+        <div>
+          <img src="pics/MPirotta_200x200.jpg" alt="Matteo Pirotta" width="200" height="200" loading="lazy">
+          <h3>Matteo Pirotta</h3>
+          <p>M. Pirotta is a research scientist at Facebook AI Research (FAIR) lab in Paris. Previously, he was a postdoc at INRIA in the SequeL team. He received his PhD in computer science from the Politecnico di Milano (Italy) in 2016. For his doctoral thesis in reinforcement learning, he received the Dimitris N. Chorafas Foundation Award and an honorable mention for the EurAI Distinguished Dissertation Award. His main research interest is reinforcement learning. In the last years, he has mainly focused on the exploration-exploitation dilemma in RL.</p>
         </div>
       </div>
     </section>
-  </div>
-  <div class="container">
-    <section class="my-5" id="abstract">
-      <div class="row">
-        <!-- Grid column -->
-        <div class="col-lg-4 text-center text-lg-left">
-          <img class="img-fluid" src="./pics/ALT19-4k.png" alt="ALT'19">
-        </div>
-        <div class="col-lg-8">
-          <h3 class="font-weight-bold text-center">Tutorial at ALT'19</h3>
-          <h4 class="pl-2 text-center grey-text">Regret Minimization in Infinite-Horizon Finite Markov Decision Processes</h4>
-          <h6 class="pl-2 mb-5 text-center text-danger">Fruit, Lazaric, Pirotta</h6>
-          <p class="mx-auto">
-            Reinforcement Learning (RL) studies the problem of sequential decision-making when the environment (i.e., the dynamics and the reward) is initially unknown but can be learned through direct interaction. A crucial step in the learning problem is to properly balance the exploration of the environment, in order to gather useful information, and the exploitation of the learned policy to collect as much reward as possible.
-          </p>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-lg-12">
-          <p> Recent theoretical results proved that approaches based on optimism or posterior sampling (e.g., UCRL, PSRL, etc.) successfully solve the exploration-exploitation dilemma and may require exponentially less samples than simpler (but very popular) techniques such as epsilon-greedy to converge to near-optimal policies. While the optimism and posterior sampling principles are directly inspired by multi-armed bandit literature, RL poses specific challenges (e.g., how "local" uncertainty propagates through the Markov dynamics), which requires a more sophisticated theoretical analysis.
-          </p>
-          <p> The focus of the tutorial is to provide a formal definition of the exploration-exploitation dilemma, discuss its challenges, and to review the main algorithmic principles and their theoretical guarantees for different optimality criteria (notably finite-horizon and average-reward problems). Throughout the whole tutorial we will discuss open problems and possible future research directions.
 
-          </p>
-          <!-- <div class="text-center">
-          <i class="fas fa-file-pdf fa-5x"></i>
-        </div>-->
-      </div>
-    </div>
-    <div class ="row text-center py-5">
-      <div class="offset-md-1 col-md-3 text-center">
-        <a href="./docs/2019_ALT_exptutorial.pdf"><img class="img-fluid zoom_img" src="./pics/2019_alt_cover.png" alt="slides"></a>
-      </div>
-      <div class="col-md-8 text-center my-5">
-        <a href="./docs/2019_ALT_exptutorial.pdf"><h1 style="color: #1b5e20; font-family: 'Shadows Into Light', cursive;
-        font-size: 50px;">Download the slides</h1></a>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-lg-12">
-        <h5 class="pl-2 mb-5 text-center grey-text">If you want to cite this tutorial please use</h5>
-        <p class="mx-auto"><pre>
-          @misc{flp2019alttutorial,
-            author       = {Ronan Fruit and
-              Alessandro Lazaric and
-              Matteo Pirotta},
-              title        = {Regret Minimization in Infinite-Horizon Finite Markov Decision Processes},
-              howpublished = {Tutorial at ALT'19},
-              year         = {2019},
-              url          = {https://rlgammazero.github.io/},
-            }
-          </pre></p>
+    <div class="band"></div>
+
+    <section id="alt-2019">
+      <div class="intro">
+        <img src="pics/alt19.png" alt="ALT'19 logo" width="640" height="360" loading="lazy">
+        <div>
+          <h2>Tutorial at ALT'19</h2>
+          <h3 class="talk-title">Regret Minimization in Infinite-Horizon Finite Markov Decision Processes</h3>
+          <p class="names">Fruit, Lazaric, Pirotta</p>
         </div>
       </div>
 
+      <p>Reinforcement Learning (RL) studies the problem of sequential decision-making when the environment (i.e., the dynamics and the reward) is initially unknown but can be learned through direct interaction. A crucial step in the learning problem is to properly balance the exploration of the environment, in order to gather useful information, and the exploitation of the learned policy to collect as much reward as possible.</p>
+      <p>Recent theoretical results proved that approaches based on optimism or posterior sampling (e.g., UCRL, PSRL, etc.) successfully solve the exploration-exploitation dilemma and may require exponentially less samples than simpler (but very popular) techniques such as epsilon-greedy to converge to near-optimal policies. While the optimism and posterior sampling principles are directly inspired by multi-armed bandit literature, RL poses specific challenges (e.g., how "local" uncertainty propagates through the Markov dynamics), which requires a more sophisticated theoretical analysis.</p>
+      <p>The focus of the tutorial is to provide a formal definition of the exploration-exploitation dilemma, discuss its challenges, and to review the main algorithmic principles and their theoretical guarantees for different optimality criteria (notably finite-horizon and average-reward problems). Throughout the whole tutorial we will discuss open problems and possible future research directions.</p>
+
+      <div class="slides">
+        <img src="pics/2019_alt_cover.jpg" alt="Title slide of the ALT'19 tutorial" width="1200" height="750" loading="lazy">
+        <h3><a href="docs/2019_ALT_exptutorial.pdf">Download the slides</a></h3>
+      </div>
+
+      <h3>If you want to cite this tutorial please use</h3>
+<pre>
+@misc{flp2019alttutorial,
+  author       = {Ronan Fruit and
+                  Alessandro Lazaric and
+                  Matteo Pirotta},
+  title        = {Regret Minimization in Infinite-Horizon Finite Markov Decision Processes},
+  howpublished = {Tutorial at ALT'19},
+  year         = {2019},
+  url          = {https://rlgammazero.github.io/},
+}
+</pre>
+
+      <div class="people">
+        <div>
+          <img src="pics/rfruit-220x220.jpg" alt="Ronan Fruit" width="220" height="220" loading="lazy">
+          <h3>Ronan Fruit</h3>
+          <p>R. Fruit is a third year PhD student in the SequeL team at Inria under the supervision of Alessandro Lazaric and Daniil Ryabko. He is currently research intern at Facebook AI Research (FAIR) Montreal. His research focuses on the theoretical understanding of the exploration-exploitation dilemma in Reinforcement Learning and the design of algorithms with provably good regret guarantees.</p>
+        </div>
+        <div>
+          <img src="pics/alazaric-200x220.jpg" alt="Alessandro Lazaric" width="200" height="220" loading="lazy">
+          <h3>Alessandro Lazaric</h3>
+          <p>A. Lazaric is a research scientist at the Facebook AI Research (FAIR) lab since 2017 and he was previously a researcher at Inria in the SequeL team. His main research topic is reinforcement learning, with extensive contributions on both the theoretical and algorithmic aspects of RL. In the last ten years he has studied the exploration-exploitation dilemma both in the multi-armed bandit and reinforcement learning framework, notably on the problems of regret minimization, best-arm identification, pure exploration, and hierarchical RL.</p>
+        </div>
+        <div>
+          <img src="pics/mpirotta-220x220.jpg" alt="Matteo Pirotta" width="220" height="220" loading="lazy">
+          <h3>Matteo Pirotta</h3>
+          <p>M. Pirotta is a research scientist at Facebook AI Research (FAIR) lab in Paris. Previously, he was a postdoc at Inria in the SequeL team. He received his PhD in computer science from the Politecnico di Milano (Italy) in 2016. For his doctoral thesis in reinforcement learning, he received the Dimitris N. Chorafas Foundation Award and an honorable mention for the EurAI Distinguished Dissertation Award. His main research interest is reinforcement learning. In the last years, he has mainly focused on the exploration-exploitation dilemma in RL.</p>
+        </div>
+      </div>
     </section>
-  </div>
-  <!-- <div class="container-fluid px-0">
-  <section id="slides" class="text-center py-5" style="background-color: #c8e6c9;">
 
-  <div class="container">
-  <div class ="row">
-  <div class="col-md-4 text-center">
-  <a href="./docs/2019_ALT_exptutorial.pdf"><img class="img-fluid zoom_img" src="./pics/2019_alt_cover.png" alt="slides"></a>
-</div>
-<div class="col-md-8 text-center my-5">
-<a href="./docs/2019_ALT_exptutorial.pdf"><h1 style="color: #1b5e20; font-family: 'Shadows Into Light', cursive;
-font-size: 50px;">Download the slides</h1></a>
-</div>
-</div>
-</div>
-</section>
-</div> -->
+    <div class="band"></div>
 
-<div class="container">
-  <section class="my-5" id="authors">
-    <div class="row">
-      <div class="col-md-4">
-        <div class="avatar mx-auto white text-center">
-          <img src="./pics/rfruit-220x220.jpg" class="rounded-circle img-fluid img-thumbnail">
-        </div>
-        <h5 class="font-weight-bold my-4 text-center">Ronan Fruit</h5>
-        <p class="grey-text mb-0"><small>
-          R. Fruit is a third year PhD student in the SequeL team at Inria under the supervision of Alessandro Lazaric and Daniil Ryabko. He is currently research intern at Facebook AI Research (FAIR) Montreal. His research focuses on the theoretical understanding of the exploration-exploitation dilemma in Reinforcement Learning and the design of algorithms with provably good regret guarantees.
-        </small></p>
+    <section id="resources">
+      <h2>Resources</h2>
 
-      </div>
-      <div class="col-md-4">
-        <div class="avatar mx-auto white text-center">
-          <img src="./pics/alazaric-200x220.jpg" class="rounded-circle img-fluid img-thumbnail">
-        </div>
-        <h5 class="font-weight-bold my-4 text-center">Alessandro Lazaric</h5>
-        <p class="grey-text mb-0"><small>
-          A. Lazaric is a research scientist at the Facebook AI Research (FAIR) lab since 2017 and he was previously a researcher at Inria in the SequeL team. His main research topic is reinforcement learning, with extensive contributions on both the theoretical and algorithmic aspects of RL. In the last ten years he has studied the exploration-exploitation dilemma both in the multi-armed bandit and reinforcement learning framework, notably on the problems of regret minimization, best-arm identification, pure exploration, and hierarchical RL.
-        </small></p>
-
-      </div>
-      <div class="col-md-4">
-        <div class="avatar mx-auto white text-center">
-          <img src="./pics/mpirotta-220x220.jpg" class="rounded-circle img-thumbnail">
-        </div>
-        <h5 class="font-weight-bold my-4 text-center">Matteo Pirotta</h5>
-        <p class="grey-text mb-0"><small>
-          M. Pirotta is a research scientist at Facebook AI Research (FAIR) lab in Paris. Previously, he was a postdoc at Inria in the SequeL team. He received his PhD in computer science from the Politecnico di Milano (Italy) in 2016.  For his doctoral thesis in reinforcement learning, he received the  Dimitris N. Chorafas Foundation Award and an honorable mention for the EurAI Distinguished Dissertation Award. His main research interest is reinforcement learning. In the last years, he has mainly focused on the exploration-exploitation dilemma in RL.
-        </small></p>
-
-      </div>
-    </div>
-  </section>
-</div>
-
-<div class="container-fluid px-0">
-  <section id="resources" class="text-center py-5" style="background-color: #c8e6c9;">
-    <div class="row">
-      <div class="col-md-12">
-        <h2 class="font-weight-bold text-center">Resources</h2>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- <div class="container-fluid" style="background-color: #aed581"> -->
-<div class="container-fluid">
-  <div class="container">
-    <section class="py-4">
-      <!-- <h2 class="text-center my-5">Resources</h2> -->
-      <h4 class="text-center my-5">Tutorials</h4>
-      <div class="row">
-        <div class="list-group col-md-12">
-          <a href="./docs/2019_ALT_exptutorial.pdf" class="list-group-item list-group-item-action">
-            <div class="d-flex w-100 justify-content-between">
-              <h4>Regret Minimization in Average Reward</h4>
-              <small>April 2018</small>
-            </div>
-            <p>These slides investigate the topic of regret minimization in Average Reward MDPs.</p>
-          </a>
-        </div>
+      <h3>Tutorials</h3>
+      <div class="resource">
+        <span class="date">April 2018</span>
+        <h4><a href="docs/2019_ALT_exptutorial.pdf">Regret Minimization in Average Reward</a></h4>
+        <p>These slides investigate the topic of regret minimization in Average Reward MDPs.</p>
       </div>
 
-      <h4 class="text-center my-5">Notes</h4>
-      <div class="row">
-        <div class="list-group col-md-12">
-          <a href="./docs/ucrl2b_improved.pdf" class="list-group-item list-group-item-action">
-            <div class="d-flex w-100 justify-content-between">
-              <h4>Analysis of UCRL2 with Empirical Bernstein</h4>
-              <small>April 2018</small>
-            </div>
-            <p>We show that the regret bound of UCRL2 with Empirical Bernstein inequality (UCRL2B) is of order \(\widetilde{O}(\sqrt{D\Gamma SAT})\) where \(\Gamma \leq S\) is the number of possible next states.</p>
-          </a>
-          <a href="https://arxiv.org/abs/2001.11595" class="list-group-item list-group-item-action">
-            <div class="d-flex w-100 justify-content-between">
-              <h4>Concentration Inequalities for Multinoulli Random Variables</h4>
-              <small>April 2018</small>
-            </div>
-            <p>We investigate concentration inequalities for Dirichlet and Multinomial random variables. These concentrations are used in to prove regret bounds for PSRL. We will show that (Osband and Roy, 2017, Lem. 3) for Dirichlet and (Agrawal and Jia, 2017) for Multinomial may not be correct.</p>
-          </a>
-        </div>
+      <h3>Notes</h3>
+      <div class="resource">
+        <span class="date">April 2018</span>
+        <h4><a href="docs/ucrl2b_improved.pdf">Analysis of UCRL2 with Empirical Bernstein</a></h4>
+        <p>We show that the regret bound of UCRL2 with Empirical Bernstein inequality (UCRL2B) is of order <math><mover accent="true"><mi>O</mi><mo>~</mo></mover><mo stretchy="false">(</mo><msqrt><mi>D</mi><mi mathvariant="normal">Γ</mi><mi>S</mi><mi>A</mi><mi>T</mi></msqrt><mo stretchy="false">)</mo></math> where <math><mi mathvariant="normal">Γ</mi><mo>≤</mo><mi>S</mi></math> is the number of possible next states.</p>
       </div>
-      <!-- <div class="row">
-      <div class="offset-md-2 col-md-4 text-center">
-      <a href="./docs/ucrl2b_improved.pdf">
-      <i class="fas fa-book fa-4x"></i>
-      <h5 class="my-2">UCRL2B Regret</h5>
-    </a>
-    <p class="mb-md-0 mb-5">Proof of \(\sqrt{D}\) regret for UCRL2B</p>
-  </p>
-</div>
-<div class="col-md-4 text-center">
-<a href="./docs/JFPL2018notesPSRL.pdf">
-<i class="fas fa-book fa-4x"></i>
-<h5 class="my-2">PSRL Lemma</h5>
-</a>
-<p class="mb-md-0 mb-5">Notes on the \(\sqrt{S}\) dependence of PSRL</p>
-</div>
-</div> -->
-</section>
-</div>
-</div>
-<!-- <div class="container-fluid" style="background-color: #ad581">
-<div class="container">
-<section class="py-4" id="code">
-<div class="row py-5">
-<div class="offset-md-1 col-md-6 text-center">
-<h3 class="font-weight-bold text-center">Online Reinforcement Learning Library</h3>
-<h5 class="pl-2 mb-4 text-center grey-text">Implementation of several approaches for regret minimization in reinforcement learning</h5>
-<p class="mx-auto">
-Python library with cython implementation of planning algorithms
-</p>
-<p>
-Library is hosted on <a href="https://github.com/RonanFR/UCRL">GitHub</a>
-</p>
-</div>
-<div class="col-md-3 text-center">
-<a href="https://github.com/RonanFR/UCRL"><i class="fab fa-github fa-9x"></i></a>
-</div>
-</div>
-</section>
-</div>
-</div> -->
+      <div class="resource">
+        <span class="date">April 2018</span>
+        <h4><a href="https://arxiv.org/abs/2001.11595">Concentration Inequalities for Multinoulli Random Variables</a></h4>
+        <p>We investigate concentration inequalities for Dirichlet and Multinomial random variables. These concentrations are used in to prove regret bounds for PSRL. We will show that (Osband and Roy, 2017, Lem. 3) for Dirichlet and (Agrawal and Jia, 2017) for Multinomial may not be correct.</p>
+      </div>
+    </section>
+  </main>
 
-<footer class="text-center py-4">
-  <a href="legal.html">Legal notice and privacy</a>
-</footer>
-
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-<!-- mathJax -->
-<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML' async></script>
+  <footer class="site-footer">
+    <a href="legal.html">Legal notice and privacy</a>
+  </footer>
 </body>
 </html>
