@@ -261,11 +261,6 @@ section {
 .abstract p + p {
   margin-top: 1rem;
 }
-.slides img {
-  width: 100%;
-  margin-bottom: 1.25rem;
-  border-radius: 0.5rem;
-}
 .slides h3 {
   font-size: 1.25rem;
 }
